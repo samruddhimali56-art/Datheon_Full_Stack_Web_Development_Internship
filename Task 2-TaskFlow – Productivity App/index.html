@@ -1,0 +1,213 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Productivity Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header>
+            <h1 id="app-title">TaskFlow</h1>
+            <p>Your personal productivity manager.</p>
+        </header>
+
+
+        <!-- Task Summary -->
+        <section class="task-summary">
+
+            <div class="summary-card">
+                <h2 id="total-tasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="completed-tasks">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="pending-tasks">0</h2>
+                <p>Pending</p>
+            </div>
+
+        </section>
+
+
+        <!-- Add Task Section -->
+        <section class="task-form-section">
+
+            <h2>Add a New Task</h2>
+
+            <form id="task-form">
+
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Enter your task..."
+                    required
+                >
+
+                <select id="task-category">
+
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="task-date"
+                >
+
+                <button type="submit">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Tasks Section -->
+        <section class="tasks-section">
+
+            <h2>My Tasks</h2>
+
+
+            <!-- Task Filters -->
+            <div class="task-filters">
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="all"
+                >
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="active"
+                >
+                    Active
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="completed"
+                >
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- Task List -->
+            <div id="task-list">
+
+                <!-- Tasks will appear here using JavaScript -->
+
+            </div>
+
+
+            <!-- Edit Task Form -->
+            <div
+                id="edit-task-container"
+                class="edit-task-container"
+                style="display: none;"
+            >
+
+                <h2>Edit Task</h2>
+
+                <form id="edit-task-form">
+
+                    <!-- Task Name -->
+                    <label for="edit-task-input">
+                        Task Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="edit-task-input"
+                        placeholder="Enter task name"
+                        required
+                    >
+
+
+                    <!-- Category -->
+                    <label for="edit-task-category">
+                        Category
+                    </label>
+
+                    <select
+                        id="edit-task-category"
+                        required
+                    >
+
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+
+                    </select>
+
+
+                    <!-- Due Date -->
+                    <label for="edit-task-date">
+                        Due Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="edit-task-date"
+                    >
+
+
+                    <!-- Form Buttons -->
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-edit-btn"
+                    >
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>TaskFlow - Stay Productive!</p>
+            <p>Manage your tasks. Manage your time.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

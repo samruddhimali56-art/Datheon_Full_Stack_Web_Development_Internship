@@ -1,0 +1,371 @@
+
+/* Reset default browser spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main page styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F4F5F7;
+    color: #222222;
+    min-height: 100vh;
+}
+
+
+/* Main app container */
+
+.app-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Header styling */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 36px;
+    color: #252A34;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    color: #777777;
+}
+
+
+/* Task summary section */
+
+.task-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+/* Individual summary cards */
+
+.summary-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    color: #252A34;
+    margin-bottom: 8px;
+}
+
+.summary-card p {
+    color: #777777;
+    font-size: 14px;
+}
+
+
+/* Add task section */
+
+.task-form-section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.task-form-section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* Form layout */
+
+#task-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Input and dropdown styling */
+
+#task-form input,
+#task-form select {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Add task button */
+
+#task-form button {
+    background-color: #252A34;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* Button hover effect */
+
+#task-form button:hover {
+    background-color: #414957;
+    transition: 0.3s;
+}
+
+
+/* Tasks section */
+
+.tasks-section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tasks-section h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Filter buttons */
+
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: #F0F1F3;
+    color: #333333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    background-color: #DDE1E7;
+}
+
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .task-summary {
+        grid-template-columns: 1fr;
+    }
+
+    #task-form {
+        flex-direction: column;
+    }
+
+    #task-form input,
+    #task-form select,
+    #task-form button {
+        width: 100%;
+    }
+
+    .task-form-section,
+    .tasks-section {
+        padding: 18px;
+    }
+
+}
+
+
+/* Individual task cards */
+.task-card {
+    background-color: #F8F9FB;
+    border: 1px solid #E1E4E8;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.task-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #252A34;
+}
+
+.task-card p {
+    font-size: 14px;
+    color: #777777;
+    margin-top: 5px;
+}
+
+
+/* Task card content layout */
+.task-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+/* Checkbox styling */
+.complete-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+/* Completed task styling */
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: #999999;
+}
+
+.task-card.completed {
+    opacity: 0.7;
+}
+
+
+/* Delete button */
+.delete-btn {
+    background-color: #E74C3C;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.delete-btn:hover {
+    background-color: #C0392B;
+}
+
+
+/* ==============================
+   EDIT TASK FORM
+============================== */
+
+.edit-task-container {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 500px;
+}
+
+.edit-task-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#edit-task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#edit-task-form label {
+    font-weight: bold;
+    color: #444;
+}
+
+#edit-task-form input,
+#edit-task-form select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+#edit-task-form input:focus,
+#edit-task-form select:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+#edit-task-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#edit-task-form button[type="submit"] {
+    background: #4a90e2;
+    color: white;
+}
+
+#edit-task-form button[type="submit"]:hover {
+    background: #357abd;
+}
+
+#cancel-edit-btn {
+    background: #eeeeee;
+    color: #333;
+}
+
+#cancel-edit-btn:hover {
+    background: #dddddd;
+}
+
+
+/* Active filter button */
+
+.filter-btn.active {
+    background-color: #252A34;
+    color: white;
+}
+
+/* Edit and delete buttons */
+
+.task-buttons {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.edit-btn {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background-color: #357ABD;
+}
+

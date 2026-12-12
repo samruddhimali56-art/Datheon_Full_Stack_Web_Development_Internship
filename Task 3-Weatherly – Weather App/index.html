@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weatherly - Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">ϟ</span>
+                <h2>Weatherly</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" title="Dashboard">▦</button>
+                <button class="nav-item" title="Forecast">▥</button>
+                <button class="nav-item" title="Locations">⌖</button>
+                <button class="nav-item" title="Calendar">▣</button>
+                <button class="nav-item" title="Settings">⚙</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span>☁</span>
+                <p>Weather App</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div class="top-location">
+                    <span>📍</span>
+                    <span id="headerLocation">Search a city</span>
+                </div>
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        placeholder="Search any city..."
+                        autocomplete="off"
+                        aria-label="Search city"
+                    >
+
+                    <button id="searchBtn">Search</button>
+
+                </div>
+
+                <div class="top-actions">
+
+                    <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+                        ☾
+                    </button>
+
+                    <div class="profile-icon">🌤️</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- LOADING -->
+            <div id="loading" class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <p>Getting weather information...</p>
+
+            </div>
+
+
+            <!-- ERROR -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+
+            <!-- WELCOME MESSAGE -->
+            <section id="welcomeMessage" class="welcome-message">
+
+                <div class="welcome-icon">🌍</div>
+
+                <h2>Welcome to Weatherly</h2>
+
+                <p>
+                    Search for any city to discover its current weather,
+                    hourly updates and five-day forecast.
+                </p>
+
+            </section>
+
+
+            <!-- WEATHER DASHBOARD -->
+            <div id="weatherDashboard" class="weather-layout hidden">
+
+                <div class="left-column">
+
+                    <!-- CURRENT WEATHER AND FORECAST -->
+                    <section class="hero-card">
+
+                        <div class="current-weather">
+
+                            <div class="current-info">
+
+                                <span class="small-label">CURRENT WEATHER</span>
+
+                                <h1 id="temperature">--°</h1>
+
+                                <h3 id="weatherDescription">Weather condition</h3>
+
+                                <p id="currentDate">Today's Weather</p>
+
+                                <p id="feelsLike">Feels like --°C</p>
+
+                            </div>
+
+                            <div class="current-icon">
+
+                                <img
+                                    id="weatherIcon"
+                                    src=""
+                                    alt="Current weather"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="forecast-preview">
+
+                            <div class="forecast-preview-heading">
+                                <h3>5-Day Forecast</h3>
+                                <span>Next five days</span>
+                            </div>
+
+                            <div id="forecastContainer" class="forecast-container">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- TODAY'S HIGHLIGHTS -->
+                    <section class="highlights-section">
+
+                        <div class="section-heading">
+                            <div>
+                                <span class="small-label">WEATHER DETAILS</span>
+                                <h2>Today's Highlights</h2>
+                            </div>
+                        </div>
+
+
+                        <div class="highlights-grid">
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">🌡️</span>
+                                    <span class="highlight-title">Feels Like</span>
+                                </div>
+
+                                <h2 id="highlightFeelsLike">--°C</h2>
+
+                                <p>Perceived temperature</p>
+
+                            </div>
+
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">💨</span>
+                                    <span class="highlight-title">Wind Speed</span>
+                                </div>
+
+                                <h2 id="windSpeed">-- m/s</h2>
+
+                                <p>Current wind speed</p>
+
+                            </div>
+
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">🌧️</span>
+                                    <span class="highlight-title">Cloud Coverage</span>
+                                </div>
+
+                                <h2 id="cloudCoverage">--%</h2>
+
+                                <p>Cloud coverage</p>
+
+                            </div>
+
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">💧</span>
+                                    <span class="highlight-title">Humidity</span>
+                                </div>
+
+                                <h2 id="humidity">--%</h2>
+
+                                <p>Air moisture level</p>
+
+                            </div>
+
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">🌡️</span>
+                                    <span class="highlight-title">Pressure</span>
+                                </div>
+
+                                <h2 id="pressure">-- hPa</h2>
+
+                                <p>Atmospheric pressure</p>
+
+                            </div>
+
+
+                            <div class="highlight-card">
+
+                                <div class="highlight-top">
+                                    <span class="highlight-icon">👁️</span>
+                                    <span class="highlight-title">Visibility</span>
+                                </div>
+
+                                <h2 id="visibility">-- km</h2>
+
+                                <p>Visibility distance</p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HOURLY FORECAST -->
+                    <section class="hourly-section">
+
+                        <div class="section-heading">
+
+                            <div>
+                                <span class="small-label">NEXT HOURS</span>
+                                <h2>Hourly Forecast</h2>
+                            </div>
+
+                            <span class="section-icon">◷</span>
+
+                        </div>
+
+                        <div id="hourlyContainer" class="hourly-container">
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT SIDEBAR -->
+                <aside class="right-column">
+
+                    <!-- OTHER CITIES -->
+                    <section class="other-cities-section">
+
+                        <div class="section-heading">
+                            <h2>Other Cities</h2>
+                            <span>Explore</span>
+                        </div>
+
+                        <div id="otherCities" class="other-cities">
+
+                            <p class="city-loading">Loading other cities...</p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SUNRISE AND SUNSET -->
+                    <section class="sun-card">
+
+                        <div class="sun-heading">
+
+                            <div>
+                                <span class="small-label">SUN POSITION</span>
+                                <h2>Sunrise & Sunset</h2>
+                            </div>
+
+                            <span>☀️</span>
+
+                        </div>
+
+
+                        <div class="sun-visual">
+
+                            <div class="sun-arc"></div>
+
+                            <div class="sun-circle">☀</div>
+
+                        </div>
+
+
+                        <div class="sun-times">
+
+                            <div>
+                                <span>🌅 Sunrise</span>
+                                <h3 id="sunrise">--:--</h3>
+                            </div>
+
+                            <div>
+                                <span>🌇 Sunset</span>
+                                <h3 id="sunset">--:--</h3>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- INFORMATION CARD -->
+                    <section class="tip-card">
+
+                        <span>☁️</span>
+
+                        <h3>Stay Weather Ready!</h3>
+
+                        <p>
+                            Keep checking the latest weather conditions
+                            before planning your day.
+                        </p>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <p>Weatherly | Stay Updated, Stay Prepared!</p>
+
+                <span>Powered by OpenWeather</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- API CONFIGURATION MUST LOAD FIRST -->
+    <script src="config.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
